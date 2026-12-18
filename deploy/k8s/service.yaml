@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: taxpulse-ledger-api
+  labels:
+    app: taxpulse-ledger-api
+spec:
+  type: ClusterIP
+  selector:
+    app: taxpulse-ledger-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

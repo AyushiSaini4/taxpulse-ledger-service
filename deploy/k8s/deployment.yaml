@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taxpulse-ledger-api
+  labels:
+    app: taxpulse-ledger-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: taxpulse-ledger-api
+  template:
+    metadata:
+      labels:
+        app: taxpulse-ledger-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: taxpulse/ledger-api:latest # replace with your registry/tag in CI
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+            - name: Database__Provider
+              value: "Postgres"
+            - name: Database__ConnectionString
+              valueFrom:
+                secretKeyRef:
+                  name: taxpulse-db-secret
+                  key: connectionString
+            - name: Messaging__Provider
+              value: "AzureServiceBus"
+            - name: Messaging__ServiceBusConnectionString
+              valueFrom:
+                secretKeyRef:
+                  name: taxpulse-servicebus-secret
+                  key: connectionString
+          envFrom:
+            - secretRef:
+                name: taxpulse-api-keys-secret
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

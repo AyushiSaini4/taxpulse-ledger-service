@@ -1,0 +1,46 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35222.181
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaxPulse.Domain", "src\TaxPulse.Domain\TaxPulse.Domain.csproj", "{3AF42187-ABE9-4215-9ABA-AEB710A8CD46}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaxPulse.Application", "src\TaxPulse.Application\TaxPulse.Application.csproj", "{143D4251-1807-407B-9B45-64A9C257965D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaxPulse.Infrastructure", "src\TaxPulse.Infrastructure\TaxPulse.Infrastructure.csproj", "{DB17ECBA-165A-4CF4-93C8-FEAD918F23B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaxPulse.Api", "src\TaxPulse.Api\TaxPulse.Api.csproj", "{088D06AC-84DD-4A8E-B0B0-E2EA8A41D187}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaxPulse.UnitTests", "tests\TaxPulse.UnitTests\TaxPulse.UnitTests.csproj", "{6F424765-3882-4DCB-8CDD-186DC1B2747F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3AF42187-ABE9-4215-9ABA-AEB710A8CD46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3AF42187-ABE9-4215-9ABA-AEB710A8CD46}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3AF42187-ABE9-4215-9ABA-AEB710A8CD46}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3AF42187-ABE9-4215-9ABA-AEB710A8CD46}.Release|Any CPU.Build.0 = Release|Any CPU
+		{143D4251-1807-407B-9B45-64A9C257965D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{143D4251-1807-407B-9B45-64A9C257965D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{143D4251-1807-407B-9B45-64A9C257965D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{143D4251-1807-407B-9B45-64A9C257965D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DB17ECBA-165A-4CF4-93C8-FEAD918F23B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB17ECBA-165A-4CF4-93C8-FEAD918F23B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB17ECBA-165A-4CF4-93C8-FEAD918F23B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB17ECBA-165A-4CF4-93C8-FEAD918F23B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{088D06AC-84DD-4A8E-B0B0-E2EA8A41D187}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{088D06AC-84DD-4A8E-B0B0-E2EA8A41D187}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{088D06AC-84DD-4A8E-B0B0-E2EA8A41D187}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{088D06AC-84DD-4A8E-B0B0-E2EA8A41D187}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F424765-3882-4DCB-8CDD-186DC1B2747F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F424765-3882-4DCB-8CDD-186DC1B2747F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F424765-3882-4DCB-8CDD-186DC1B2747F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F424765-3882-4DCB-8CDD-186DC1B2747F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
